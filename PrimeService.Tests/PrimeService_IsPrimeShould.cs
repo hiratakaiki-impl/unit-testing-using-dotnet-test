@@ -2,12 +2,15 @@ namespace PrimeService.Tests
 {
     public class PrimeService_IsPrimeShould
     {
-        [Fact]
-        public void IsPrime_InputIs1_ReturnFalse()
+        [Theory]
+        [InlineData(-1)]
+        [InlineData(0)]
+        [InlineData(1)]
+        public void IsPrime_InputIs1_ReturnFalse(int value)
         {
-            bool result = PrimeService.IsPrime(1);
+            bool result = PrimeService.IsPrime(value);
 
-            Assert.False(result, "1 shouldn't be prime");
+            Assert.False(result, $"{value} shouldn't be prime");
         }
     }
 }
